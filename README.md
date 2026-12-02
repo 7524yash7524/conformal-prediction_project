@@ -83,7 +83,7 @@ All coverage numbers below are for the model's 10th to 90th percentile interval,
 ## Reproduce
 
 ```bash
-pip install numpy pandas matplotlib torch chronos-forecasting jupyter
+pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
 
