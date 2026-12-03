@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "Chronos-2 Calibration Audit: Sensex & Nifty 50"
+authors:
+  - family-names: Chitransh
+    given-names: Yash
+    affiliation: "National Institute of Technology Warangal"
+repository-code: "https://github.com/7524yash7524/conformal-prediction_project"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Regime-Conditional Miscalibration of Chronos-2 in Indian Equity Forecasting: A Calibration Audit with Conformal Correction"
+  authors:
+    - family-names: Chitransh
+      given-names: Yash
+      affiliation: "National Institute of Technology Warangal"
+  journal: "SSRN Electronic Journal"
+  doi: "10.2139/ssrn.7300198"
+  year: 2026
+  url: "https://doi.org/10.2139/ssrn.7300198"

@@ -7,6 +7,7 @@ Do the prediction intervals of a zero-shot time-series foundation model (Amazon 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![Model](https://img.shields.io/badge/Model-amazon%2Fchronos--2-orange.svg)
 ![Topic](https://img.shields.io/badge/Topic-Conformal%20Prediction-green.svg)
+[![tests](https://github.com/7524yash7524/conformal-prediction_project/actions/workflows/tests.yml/badge.svg)](https://github.com/7524yash7524/conformal-prediction_project/actions/workflows/tests.yml)
 
 ## Main findings
 
@@ -22,6 +23,8 @@ All coverage numbers below are for the model's 10th to 90th percentile interval,
    | 30 | 74.4% | 75.4% |
 
    Sensex: 352 forecast windows. Nifty: 403 forecast windows.
+
+   ![Coverage of the 80% band by forecast horizon for Sensex and Nifty 50](figures/coverage_by_horizon.png)
 
 2. **Calibration depends on the volatility regime, and the pattern flips with the horizon (I call this the "Horizon Reversal Effect").**
 
@@ -40,6 +43,8 @@ All coverage numbers below are for the model's 10th to 90th percentile interval,
    | Nifty | +11.2 pts [3.6, 18.9] | -8.2 pts [-16.9, 0.1] |
 
    The sign flips within the first few days on both indices, and the two gap curves are correlated at 0.52. Not every gap is statistically strong: Sensex day 1 and Nifty day 30 have intervals that touch zero.
+
+   ![Low-vol minus high-vol coverage gap by horizon](figures/regime_gap.png)
 
 3. **Conformal correction helps, but does not reach the target.** On Sensex at 16 days ahead (211 calibration windows, 141 test windows):
 
@@ -89,12 +94,27 @@ jupyter notebook notebooks/
 
 Run the notebooks in order from inside the `notebooks/` folder. The forecasts used in the analysis are saved in `data/` as `.npy` files, so you can inspect the results without re-running the model. Notebooks 01 and 06 download the model and are slow on CPU.
 
+`python scripts/make_figures.py` redraws the two figures above from the saved forecasts.
+
+## Tests
+
+```bash
+pip install numpy pytest
+pytest -q
+```
+
+`src/calibration.py` holds the coverage and conformal calculations used in the notebooks. The tests check two things: that the saved forecasts reproduce every number in the tables above exactly, and that the conformal functions behave as the theory says on synthetic data. No model download is needed, so they run in about a second on every push.
+
 ## Limitations
 
 - One model (Chronos-2), two indices, one chronological split, and small test sets (141 windows for the conformal comparison).
 - The conformal guarantee assumes exchangeable data, which price series are not. That is why the corrected coverage still falls short of 80%.
 - Forecast windows start every 10 days but look 30 days ahead, so neighbouring windows overlap. They are not independent, and the confidence intervals above are probably narrower than they should be.
 - Regimes use a simple median-volatility rule.
+
+## Cite
+
+If you use this work, please cite the SSRN paper. GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff).
 
 ## Author
 
